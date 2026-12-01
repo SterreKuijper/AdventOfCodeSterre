@@ -28,11 +28,11 @@ Each day is one file, `index.ts`, with a `partOne` and `partTwo` function. Runni
 
 | Command | What it does |
 |---|---|
-| `pnpm new 2026 1` | Create `2026/day01` and paste the example + your input from the clipboard |
+| `pnpm new 2026 1` | Create `2026/day01`, then paste the example and your input into the terminal (paste, then Enter) |
 | `pnpm day 2026 1 example` | Run with the example |
 | `pnpm day 2026 1` | Run with your real input |
 | `pnpm paste 2026 1 example2` | Save a part 2 example (only when part 2 has a different one) |
-| `pnpm paste 2026 1 example` / `pnpm paste 2026 1` | Replace the example / input with what's on the clipboard |
+| `pnpm paste 2026 1 example` / `pnpm paste 2026 1` | Replace the example / input by pasting it again |
 
 Year and day can be left out (they default to today). Your real input is the same for both parts.
 With `example`, part 2 automatically uses `example2.txt` if it exists, otherwise `example.txt`.
