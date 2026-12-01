@@ -1,0 +1,16 @@
+{
+  "name": "advent-of-code-sterre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "All my Advent of Code solutions, one folder per year.",
+  "scripts": {
+    "day": "tsx scripts/run.ts",
+    "new": "tsx --env-file-if-exists=.env scripts/new.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  }
+}
