@@ -6,3 +6,4 @@ dist/
 
 # Puzzle inputs are personal; the Advent of Code creator asks not to publish them.
 input.txt
+example*.txt

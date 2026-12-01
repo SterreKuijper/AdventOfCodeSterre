@@ -14,6 +14,7 @@ All my [Advent of Code](https://adventofcode.com) solutions in one place, writte
 2024/
   day01/
     index.ts     # solution (part one + part two)
+    example.txt  # example from the puzzle text (not committed)
     input.txt    # my puzzle input (not committed)
 2025/ ...
 utils/           # helpers shared across years
@@ -26,12 +27,19 @@ template.ts      # starting point for each new day
 ```bash
 pnpm install
 
-pnpm new 2026 1    # create 2026/day01 from the template + an empty input.txt
-pnpm day 2026 1    # run it
-pnpm new           # without arguments: today's date
+pnpm new 2026 1             # create 2026/day01 from the template, then asks you to copy
+                            # the example and your input (it reads them from the clipboard)
+pnpm day 2026 1 example     # run with example.txt
+pnpm day 2026 1             # run with input.txt
+
+pnpm paste 2026 1 example   # save the clipboard to example.txt (or example2 for a part 2 example)
+pnpm paste 2026 1           # save the clipboard to input.txt
+
 pnpm typecheck
 ```
 
-Paste your puzzle input from adventofcode.com into the day's `input.txt`. Each solution reads it with `readInput(__dirname)`, so it works no matter which folder you run it from.
+The year and day can be left out (they default to today), and the words can go in any order.
+Each solution reads its input with `readInput(__dirname)`, which picks `input.txt` or `example.txt`
+depending on how you ran it, so solution code never changes.
 
-Puzzle inputs are not committed, as [requested by the Advent of Code creator](https://adventofcode.com/about#faq_copying).
+Puzzle inputs and examples are not committed, as [requested by the Advent of Code creator](https://adventofcode.com/about#faq_copying).

@@ -1,11 +1,20 @@
-import { existsSync } from 'fs';
-import { join, resolve } from 'path';
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
 import { parseArgs } from './args';
 
-const { folder } = parseArgs();
-const file = resolve(join(__dirname, '..', folder, 'index.ts'));
-if (!existsSync(file)) {
-    console.error(`No solution at ${folder}/index.ts. Create it with: pnpm new ${folder.replace('/day', ' ')}`);
+const { year, day, folder, name, file } = parseArgs();
+const dir = join(__dirname, '..', folder);
+const extra = name === 'input' ? '' : ` ${name}`;
+
+if (!existsSync(join(dir, 'index.ts'))) {
+    console.error(`No solution at ${folder}/index.ts. Create it with: pnpm new ${year} ${day}`);
     process.exit(1);
 }
-require(file);
+if (!existsSync(join(dir, file)) || readFileSync(join(dir, file), 'utf-8').trim() === '') {
+    console.error(`${folder}/${file} is missing or empty. Copy it and run: pnpm paste ${year} ${day}${extra}`);
+    process.exit(1);
+}
+
+console.log(`▶ ${folder} using ${file}\n`);
+process.env.AOC_INPUT = file; // picked up by readInput()
+require(join(dir, 'index.ts'));
