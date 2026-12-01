@@ -5,7 +5,7 @@
   "description": "All my Advent of Code solutions, one folder per year.",
   "scripts": {
     "day": "tsx scripts/run.ts",
-    "new": "tsx --env-file-if-exists=.env scripts/new.ts",
+    "new": "tsx scripts/new.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

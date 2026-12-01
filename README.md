@@ -26,18 +26,12 @@ template.ts      # starting point for each new day
 ```bash
 pnpm install
 
-pnpm new 2026 1    # create 2026/day01 from the template (+ input.txt)
+pnpm new 2026 1    # create 2026/day01 from the template + an empty input.txt
 pnpm day 2026 1    # run it
 pnpm new           # without arguments: today's date
 pnpm typecheck
 ```
 
-Each solution reads its input with `readInput(__dirname)`, so it works no matter which folder you run it from.
-
-### Automatic input download (optional)
-
-Copy `.env.example` to `.env` and paste the value of your `session` cookie from adventofcode.com
-(browser dev tools → Application → Cookies). `pnpm new` will then download your puzzle input automatically.
-Without it, `pnpm new` creates an empty `input.txt` for you to paste into.
+Paste your puzzle input from adventofcode.com into the day's `input.txt`. Each solution reads it with `readInput(__dirname)`, so it works no matter which folder you run it from.
 
 Puzzle inputs are not committed, as [requested by the Advent of Code creator](https://adventofcode.com/about#faq_copying).
