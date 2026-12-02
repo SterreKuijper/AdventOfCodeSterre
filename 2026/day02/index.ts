@@ -1,13 +1,49 @@
 import {readInput} from "../../utils/readInput";
 
 function partOne(input: string) {
-    let result = 0;
-    return result;
+    const program = input.split("");
+    let position = "r";
+    let distance = 0;
+
+    program.forEach((waypoint) => {
+        if (position === waypoint) {
+            distance += 6;
+            return;
+        }
+        while (position !== waypoint) {
+            position = getNextWaypoint(position);
+            distance++;
+        }
+    });
+    return distance;
 }
 
 function partTwo(input: string) {
-    let result = 0;
-    return result;
+    const program = input.split("");
+    const waypointPattern = ["r", "v", "b", "g", "y", "o"];
+    program.sort(function (a, b) {
+        return waypointPattern.indexOf(a) - waypointPattern.indexOf(b);
+    });
+    let position = "r";
+    let distance = 0;
+
+    program.forEach((waypoint) => {
+        if (position === waypoint) {
+            distance += 6;
+            return;
+        }
+        while (position !== waypoint) {
+            position = getNextWaypoint(position);
+            distance++;
+        }
+    });
+    return distance;
+}
+
+function getNextWaypoint(current: string): string {
+    const waypointPattern = ["r","o", "y", "g", "b", "v"];
+    const currentIndex = waypointPattern.indexOf(current);
+    return waypointPattern[(currentIndex + 1) % waypointPattern.length];
 }
 
 console.time('part1')
